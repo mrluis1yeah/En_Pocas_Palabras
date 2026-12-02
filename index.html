@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Información clara. Fuentes fiables.">
+  <title>En pocas palabras</title>
+  <link rel="icon" href="/imagenes/iconos/isotipo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script>
+    /* Tema: respeta la preferencia guardada; si no hay, usa prefers-color-scheme. */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('epp-tema'); } catch (e) {}
+      var dark = saved ? saved === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.bsTheme = dark ? 'dark' : 'light';
+      if (saved) document.documentElement.dataset.theme = saved === 'oscuro' ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-channel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16M3.5 9h5M9.5 15h5M15.5 8h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11a.5.5 0 0 1 .5.5V20l-6-4-6 4V4.5a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M6.5 4h11a.5.5 0 0 1 .5.5V20l-6-4-6 4V4.5a.5.5 0 0 1 .5-.5z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5.5H4.5V6H10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#news-feed">Ir a las noticias</a>
+
+<main id="auth-view" class="auth-layout container-xl py-4 py-lg-5">
+  <div class="row g-4 g-lg-5 align-items-center justify-content-center min-vh-75">
+    <section class="col-12 col-lg-6 auth-brand">
+      <img src="/imagenes/iconos/logotipo.svg" alt="En Pocas Palabras" class="logo-full">
+      <p class="display-title">Información clara. Fuentes fiables.</p>
+      <ul class="list-unstyled auth-points">
+        <li>Noticias de varios medios en un solo lugar.</li>
+        <li>Resumen corto, fuente y fecha siempre visibles.</li>
+        <li>Sigue canales y guarda lo que te interesa.</li>
+      </ul>
+    </section>
+    <section class="col-12 col-md-9 col-lg-5 auth-panel card epp-card p-4 p-md-5">
+      <ul class="nav nav-pills nav-fill mb-4 auth-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active auth-tab" data-tab="login" type="button">Iniciar sesión</button></li>
+        <li class="nav-item"><button class="nav-link auth-tab" data-tab="registro" type="button">Crear cuenta</button></li>
+      </ul>
+      <div id="auth-error" class="alert alert-danger hidden" role="alert"></div>
+      <div id="auth-success" class="alert alert-success hidden" role="status"></div>
+      <form id="form-login" class="auth-form">
+        <h1 class="h3 title-font">Qué bueno tenerte de vuelta</h1>
+        <p class="text-2">Inicia sesión para continuar.</p>
+        <div class="mb-3"><label class="form-label" for="l-correo">Correo electrónico</label><input id="l-correo" class="form-control" type="email" name="correo" autocomplete="email" required placeholder="tu@correo.com"></div>
+        <div class="mb-4"><label class="form-label" for="l-pass">Contraseña</label><input id="l-pass" class="form-control" type="password" name="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+        <button class="btn btn-epp w-100" type="submit">Iniciar sesión</button>
+        <p class="form-foot mt-3 mb-0 text-2">¿Todavía no tienes cuenta? <button type="button" class="btn btn-link p-0 align-baseline" data-switch="registro">Regístrate</button></p>
+      </form>
+      <form id="form-registro" class="auth-form hidden">
+        <h1 class="h3 title-font">Tu espacio para estar al día</h1>
+        <p class="text-2">Crea una cuenta gratuita.</p>
+        <div class="mb-3"><label class="form-label" for="r-nombre">Nombre</label><input id="r-nombre" class="form-control" type="text" name="nombre" maxlength="80" autocomplete="name" required placeholder="Cómo te llamas"></div>
+        <div class="mb-3"><label class="form-label" for="r-correo">Correo electrónico</label><input id="r-correo" class="form-control" type="email" name="correo" autocomplete="email" required placeholder="tu@correo.com"></div>
+        <div class="mb-4"><label class="form-label" for="r-pass">Contraseña</label><input id="r-pass" class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo 8 caracteres"></div>
+        <button class="btn btn-epp w-100" type="submit">Crear mi cuenta</button>
+        <p class="form-foot mt-3 mb-0 text-2">¿Ya tienes cuenta? <button type="button" class="btn btn-link p-0 align-baseline" data-switch="login">Inicia sesión</button></p>
+      </form>
+      <small class="d-block mt-4 text-2">Al continuar aceptas usar el sitio de forma responsable y respetar las fuentes originales.</small>
+    </section>
+  </div>
+</main>
+
+<div id="app-shell" class="app-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner container-fluid px-3 px-lg-4">
+      <a class="brand" href="/" aria-label="En Pocas Palabras, ir al inicio"><img class="brand-full" src="/imagenes/iconos/logotipo.svg" alt="En Pocas Palabras"><img class="brand-iso" src="/imagenes/iconos/isotipo.svg" alt=""></a>
+      <form class="search" id="search-form" autocomplete="off" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="busqueda" type="search" placeholder="Buscar noticias, canales o etiquetas…" aria-label="Buscar noticias, canales o etiquetas">
+        <button type="submit" class="search-go">Buscar</button>
+        <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel" aria-label="Abrir sugerencias y filtros"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+        <div id="filter-panel" class="filter-panel hidden">
+          <div class="d-flex justify-content-between align-items-center"><b>Buscar y filtrar</b><button type="button" id="filter-close" class="btn-close" aria-label="Cerrar filtros"></button></div>
+          <p class="text-2 small my-2">Escribe una palabra o explora temas, etiquetas y canales frecuentes.</p>
+          <div id="filter-suggestions" class="filter-suggestions"><span class="text-2 small">Cargando sugerencias…</span></div>
+          <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top"><button type="button" id="clear-filters" class="btn btn-link p-0">Limpiar filtros</button><button type="submit" class="btn btn-epp btn-sm">Aplicar búsqueda</button></div>
+        </div>
+      </form>
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="claro"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Día</span></button>
+        <button type="button" data-theme-set="oscuro"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Oscuro</span></button>
+      </div>
+      <div class="top-user"><span class="welcome" id="welcome-user">Hola</span><a class="avatar" href="?vista=perfil" id="user-avatar" title="Mi perfil" data-view-link="perfil">U</a><button class="btn btn-link p-0 logout" id="logout-button" type="button">Salir</button></div>
+    </div>
+  </header>
+
+  <div class="app-body container-fluid px-3 px-lg-4">
+    <div class="row g-4">
+      <aside class="col-lg-2 d-none d-lg-flex flex-column sidebar">
+        <p class="side-label">Menú</p>
+        <nav class="side-nav" aria-label="Principal">
+          <a href="?vista=inicio" class="side-link selected" data-view="inicio"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Para ti</a>
+          <a href="?vista=explorar" class="side-link" data-view="explorar"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Explorar</a>
+          <a href="?vista=seguidos" class="side-link" data-view="seguidos"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Seguidos</a>
+          <a href="?vista=listas" class="side-link" data-view="listas"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Mis listas</a>
+          <a href="?vista=canales" class="side-link" data-view="canales"><svg class="ic" aria-hidden="true"><use href="#i-channel"/></svg>Canales</a>
+        </nav>
+        <p class="side-foot">Información clara. Fuentes fiables.</p>
+      </aside>
+
+      <main class="col-12 col-lg-10 content">
+        <div class="feed-title-bar">
+          <h1 id="page-title" class="title-font">Para ti</h1>
+          <div class="d-flex align-items-center gap-3">
+            <span id="carousel-count" class="carousel-count" aria-live="polite"></span>
+            <select id="orden" class="form-select form-select-sm" aria-label="Ordenar noticias"><option value="recomendado">Recomendado</option><option value="reciente">Más recientes</option></select>
+          </div>
+        </div>
+        <div id="active-filters" class="active-filters" aria-live="polite"></div>
+        <div class="progress-line" aria-hidden="true"><span id="progress-bar"></span></div>
+        <section id="news-feed" class="news-feed" tabindex="-1" aria-label="Noticias"><div class="loading">Preparando tus noticias…</div></section>
+        <div id="empty-state" class="empty-state hidden"><h2 class="title-font">No encontramos noticias</h2><p>Prueba con otra búsqueda o cambia los filtros.</p></div>
+        <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav d-lg-none" aria-label="Principal">
+    <a href="?vista=inicio" class="side-link selected" data-view="inicio"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Para ti</span></a>
+    <a href="?vista=explorar" class="side-link" data-view="explorar"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span>Explorar</span></a>
+    <a href="?vista=seguidos" class="side-link" data-view="seguidos"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Seguidos</span></a>
+    <a href="?vista=listas" class="side-link" data-view="listas"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Listas</span></a>
+    <a href="?vista=canales" class="side-link" data-view="canales"><svg class="ic" aria-hidden="true"><use href="#i-channel"/></svg><span>Canales</span></a>
+  </nav>
+</div>
+<script src="/js/app.js" defer></script>
+</body>
+</html>
