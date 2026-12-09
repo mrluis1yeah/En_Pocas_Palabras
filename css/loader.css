@@ -1,0 +1,68 @@
+/* [CSS 1] Tokens de color (claro/oscuro). Cambia aquí la paleta. Sigue al dispositivo; ◐ lo fuerza a mano. */
+.epp{--bg:#FDF8F9;--ink:#2D2329;--pink:#D86B93;--soft:#f6dde6;--mute:#7a6670;--b1:#ffd3e2;--b2:#d9d2ff;--b3:#fff0b8;--heat:0;color-scheme:light}
+@media (prefers-color-scheme:dark){.epp:not([data-theme="light"]){--bg:#1b1418;--ink:#FDF8F9;--soft:#3a2a33;--mute:#b9a3ad;--b1:#5a2440;--b2:#2d2760;--b3:#4d4217;color-scheme:dark}}
+.epp[data-theme="dark"]{--bg:#1b1418;--ink:#FDF8F9;--soft:#3a2a33;--mute:#b9a3ad;--b1:#5a2440;--b2:#2d2760;--b3:#4d4217;color-scheme:dark}
+
+/* [CSS 2] Overlay. z-index y position se ajustan aquí si tu prototipo lo necesita. */
+.epp{position:fixed;inset:0;z-index:9999;display:flex;overflow-x:hidden;overflow-y:auto;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;transition:background .4s,opacity .6s}
+.epp,.epp *{box-sizing:border-box}
+.epp.hide{opacity:0;pointer-events:none}
+.epp .blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.75;animation:epp-drift 14s ease-in-out infinite alternate;pointer-events:none}
+.epp .blob.a{background:var(--b1);top:-15vmax;left:-12vmax}.epp .blob.b{background:var(--b2);bottom:-18vmax;right:-10vmax;animation-delay:-5s}.epp .blob.c{background:var(--b3);width:30vmax;height:30vmax;top:35%;left:55%;animation-delay:-9s}
+@keyframes epp-drift{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.epp .cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.epp .box{position:relative;z-index:2;width:min(100%,760px);margin:auto;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));justify-content:center;overflow:clip;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.6svh,26px);padding:clamp(14px,3svh,32px) max(16px,env(safe-area-inset-right,0px)) clamp(14px,3svh,32px) max(16px,env(safe-area-inset-left,0px));text-align:center}
+/* [CSS 3] Isotipo. Las animaciones "base" están aquí; su VELOCIDAD la controla el JS (playbackRate). */
+.epp .stage{position:relative;z-index:1;width:clamp(104px,min(30svh,48vw),270px);aspect-ratio:412/494;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
+.epp .ring{position:absolute;left:50%;top:52%;width:100%;aspect-ratio:1;border-radius:50%;border:3px solid var(--pink);transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;animation:epp-ring 2.4s ease-out infinite}
+.epp .ring:nth-child(2){animation-delay:.8s}.epp .ring:nth-child(3){animation-delay:1.6s}
+@keyframes epp-ring{0%{opacity:.7;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.3)}}
+.epp .iso{position:relative;width:100%;height:100%;overflow:visible;pointer-events:none;transform-style:preserve-3d;animation:epp-party 1.2s cubic-bezier(.4,0,.3,1) infinite;filter:drop-shadow(0 14px calc(18px + 34px*var(--heat)) rgba(216,107,147,calc(.3 + .6*var(--heat))))}
+.epp .iso *{transform-box:fill-box}
+@keyframes epp-party{0%,100%{transform:translateY(0) scale(1.04,.94) rotate(-3deg)}25%{transform:translateY(-14%) scale(.96,1.05) rotate(2deg)}50%{transform:translateY(0) scale(1.04,.94) rotate(3deg)}75%{transform:translateY(-14%) scale(.96,1.05) rotate(-2deg)}}
+.epp .phone{transform-origin:50% 90%;animation:epp-sway 2.4s ease-in-out infinite}
+@keyframes epp-sway{50%{transform:rotate(-4deg) translateX(-3%)}}
+.epp .bubble{transform-origin:15% 100%;animation:epp-pop 1.2s ease-in-out infinite}
+@keyframes epp-pop{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(5deg)}}
+.epp .bell{transform-origin:50% 8%;animation:epp-bell .6s ease-in-out infinite}
+@keyframes epp-bell{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+.epp .rays>g{transform-origin:0% 100%;animation:epp-ray .6s ease-in-out infinite alternate}
+.epp .rays .r2{animation-delay:.1s}.epp .rays .r3{animation-delay:.2s}
+@keyframes epp-ray{from{transform:scale(.7);opacity:.35}to{transform:scale(1.25);opacity:1}}
+.epp .eletter{transform-origin:50% 100%;animation:epp-jelly 1.2s ease-in-out infinite}
+@keyframes epp-jelly{0%,100%{transform:scaleY(1)}30%{transform:scale(1.05,.93)}60%{transform:scale(.97,1.06)}}
+/* [CSS 4] Frase. z-index:3 la deja SIEMPRE por encima del isotipo y sus ondas (así el hover de letras funciona). */
+.epp .quote{position:relative;z-index:3;min-height:clamp(120px,22svh,230px);display:grid;place-content:center;gap:10px;user-select:none}
+.epp .q{font-weight:800;font-size:clamp(1.2rem,.9rem + 2.8vw,2.7rem);text-wrap:balance;overflow-wrap:anywhere;line-height:1.18;letter-spacing:-.02em;margin:0}
+.epp .w{display:inline-block;white-space:nowrap;margin-right:.26em}
+.epp .l{display:inline-block;opacity:0;transform:translateY(.7em) rotate(var(--r)) scale(.6);filter:blur(6px);transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .2s,text-shadow .2s}
+.epp .in .l{opacity:1;transform:none;filter:none;animation:epp-letter .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*22ms)}
+@keyframes epp-letter{from{opacity:0;transform:translateY(.7em) rotate(var(--r)) scale(.6);filter:blur(6px)}}
+@media (hover:hover){.epp .in .l:hover{transform:translateY(-.22em) rotate(var(--r)) scale(1.35);color:var(--pink);text-shadow:0 .12em 0 var(--soft);transition-duration:.15s}}
+.epp .in .l.hit{animation:epp-hit .5s cubic-bezier(.3,1.8,.5,1);animation-delay:0s}
+@keyframes epp-hit{40%{transform:translateY(-.3em) scale(1.5) rotate(var(--r));color:var(--pink)}}
+.epp .sign{font-weight:500;font-size:clamp(1rem,3.2vw,1.3rem);color:var(--pink);opacity:0;transform:translateX(-12px);transition:all .6s .9s}
+.epp .sign b{background:linear-gradient(90deg,var(--pink),#9b7bff,#ffb84d,var(--pink));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:epp-shine 3s linear infinite}
+@keyframes epp-shine{to{background-position:-250% 0}}
+.epp .quote.in .sign{opacity:1;transform:none}
+/* [CSS 5] Barra de carga */
+.epp .load{width:min(86vw,380px);display:grid;gap:8px}
+.epp .bar{height:14px;border-radius:14px;background:var(--soft);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.epp .fill{height:100%;width:0;border-radius:14px;background:repeating-linear-gradient(115deg,var(--pink) 0 14px,#e98cae 14px 28px);background-size:40px 100%;animation:epp-stripes .6s linear infinite;transition:width .25s}
+@keyframes epp-stripes{to{background-position:40px 0}}
+.epp .meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);font-weight:500}
+.epp .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.epp .tgl{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));z-index:6;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+/* [CSS 6] Responsive: móvil pequeño · tablet/escritorio · ultrawide · horizontal bajo */
+@media (max-width:360px){.epp .load{width:94%}.epp .meta{font-size:.8rem}.epp .q{letter-spacing:-.03em}}
+@media (min-width:700px){.epp .load{width:min(60%,440px)}.epp .meta{font-size:1rem}.epp .bar{height:16px}}
+@media (min-width:1400px){.epp .box{width:min(100%,980px)}.epp .sign{font-size:1.5rem}}
+@media (orientation:landscape) and (max-height:540px){.epp .box{display:grid;align-content:center;padding-left:max(36px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));grid-template-columns:auto 1fr;grid-template-areas:"s q" "s l";align-items:center;text-align:left;column-gap:clamp(20px,6vw,64px);row-gap:12px;width:min(100%,940px)}.epp .stage{grid-area:s;width:clamp(90px,56svh,210px)}.epp .quote{grid-area:q;min-height:0;place-content:end start}.epp .load{grid-area:l;width:100%;max-width:420px;align-self:start}.epp .q{font-size:clamp(1.05rem,.6rem + 2.4vw,2rem)}.epp .blob{filter:blur(50px)}}
+@media (max-height:380px) and (orientation:portrait){.epp .sign{font-size:.9rem}.epp .meta{display:none}}
+@media (prefers-reduced-motion:reduce){.epp *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* Ajuste ligero para móviles y equipos de recursos limitados. */
+.epp.epp-lite .blob{filter:none;opacity:.38;animation:none}
+.epp.epp-lite .ring{display:none}
+.epp.epp-lite .iso{filter:none}
+@media(max-width:600px){.epp .blob{filter:blur(34px);opacity:.48}}

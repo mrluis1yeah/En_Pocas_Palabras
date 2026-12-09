@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Información clara. Fuentes fiables.">
+  <title>En pocas palabras</title>
+  <link id="site-favicon" rel="icon" href="/imagenes/iconos/isotipo-claro.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/css/loader.css">
+  <script>
+    /* Tema: respeta la preferencia guardada; si no hay, usa prefers-color-scheme. */
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('epp-tema'); } catch (e) {}
+      var dark = saved ? saved === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.bsTheme = dark ? 'dark' : 'light';
+      var favicon = document.getElementById('site-favicon');
+      if (favicon) favicon.href = dark ? '/imagenes/iconos/isotipo-oscuro.svg' : '/imagenes/iconos/isotipo-claro.svg';
+      if (saved) document.documentElement.dataset.theme = saved === 'oscuro' ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+<div id="epp" class="epp" data-state="loading">
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<canvas class="cv" id="epp-cv"></canvas>
+<button class="tgl" id="epp-tgl" aria-label="Cambiar tema">◐</button>
+<main class="box">
+<div class="stage" id="epp-stage" title="¡Tócame!"><i class="ring"></i><i class="ring"></i><i class="ring"></i>
+<svg class="iso" viewBox="-6 -4 412 494" aria-label="Isotipo de En Pocas Palabras" role="img"><defs>
+<path id="stroke0_290_1754" d="M27.3549 176.127C33.5732 175.704 34.817 178.281 36.2954 183.972C39.0894 194.727 42.3051 205.377 44.9474 216.171C46.0987 220.872 44.7331 222.733 40.8947 225.081C38.5384 225.026 36.3602 224.614 34.744 222.655C33.1902 220.771 22.673 184.095 23.1184 181.575C23.5936 178.888 25.2359 177.509 27.3549 176.127Z"/>
+</defs>
+<g class="phone"><path d="M162.036 63.6836C165.423 63.3257 166.093 64.2827 168.925 65.9043C170.437 66.7695 173.602 72.3244 171.705 72.7911C167.124 73.9173 162.27 74.8892 157.626 75.8665L81.2789 92.7526L55.7039 98.2595C48.5214 99.7803 37.8779 100.755 33.3084 107.046C26.4572 116.478 31.6453 128.867 34.4955 138.91L110.571 412.225C113.688 423.462 116.861 441.056 126.576 447.562C134.626 452.955 150.705 449.046 159.988 447.697C171.874 446.044 183.749 444.324 195.62 442.532C188.973 445.947 174.494 451.179 166.85 454.405C158.06 458.098 149.25 461.737 140.42 465.325C128.435 470.161 118.239 475.389 106.128 466.978C86.9291 453.642 83.0238 425.393 76.9522 403.814L5.86416 149.358C1.40511 133.819 -4.47209 121.113 5.33318 106.287C13.0752 94.5799 22.0035 93.4382 34.3887 90.8203L61.9377 85.1043C95.2644 77.7697 128.631 70.6291 162.036 63.6836Z" fill="#D86B93"/><use xlink:href="#stroke0_290_1754" fill="#2D2329"/><use xlink:href="#stroke0_290_1754" fill="#FDF8F9"/></g>
+<g class="bubble"><path d="M290.938 20.7225C295.551 20.2191 300.209 20.3135 304.798 21.0033C334.494 25.2385 346.507 50.2995 344.498 78.3077C344.013 85.1064 344.6 90.4383 343.61 97.7299C340.248 122.495 324.734 144.08 300.592 150.056C294.357 151.574 287.809 151.682 281.415 152.07C273.391 152.585 265.358 153.023 257.326 153.382C244.811 153.972 234.367 155.382 221.868 153.322C218.555 155.235 213.889 158.816 210.666 161.141C206.794 164.012 185.514 180.612 182.347 179.839C181.361 179.599 180.632 178.971 180.228 178.009C178.843 174.725 191.818 142.84 193.729 137.934C189.813 131.369 186.858 123.555 186.622 115.777C185.88 90.9995 184.148 67.2552 200.641 47.1799C217.092 27.1557 233.535 27.0996 256.161 24.5171C267.742 23.173 279.336 21.9081 290.938 20.7225Z" fill="#D86B93"/><g class="bell"><path d="M260.611 47.9814C260.941 47.9566 261.275 47.9389 261.609 47.9279C267.156 47.7643 267.726 51.8811 267.795 56.4734C269.894 57.0359 271.919 57.6287 273.884 58.595C290.258 66.6552 284.01 84.3935 287.65 98.6414C288.742 102.915 293.632 105.31 294.561 109.251C294.744 110.023 294.695 111.251 294.186 111.893C291.892 114.796 267.486 115.517 262.11 115.904C253.092 116.811 243.764 117.653 234.693 118.024C232.484 118.114 230.919 118.038 229.864 115.991C229.908 111.689 236.355 106.711 237.203 102.118C240.85 82.3814 233.413 66.0907 256.67 57.0198C256.772 52.1003 256.385 50.8493 260.611 47.9814Z" fill="#2D2329"/><path d="M265.497 119.815C267.204 119.64 269.046 119.228 270.571 119.9C272.156 122.119 270.909 123.903 269.144 125.644C266.116 128.635 263.875 129.104 259.832 128.92C256.837 127.87 252.689 125.755 253.536 121.804C255.554 119.846 262.229 120.078 265.497 119.815Z" fill="#2D2329"/></g></g>
+<g class="rays"><g class="r1"><path d="M390.091 34.5695C397.883 35.7256 398.486 44.9474 391.921 47.7571C383.547 51.3401 373.697 54.4867 364.976 57.0801C356.149 55.9548 355.864 45.033 365.689 42.6829C373.24 40.8775 382.23 35.8825 390.091 34.5695Z" fill="#D86B93"/></g><g class="r2"><path d="M364.267 70.7231C369.084 70.7205 379.557 75.9685 384.643 77.0255C392.732 78.707 402.227 86.7178 390.755 92.7678C385.792 92.7981 369.084 86.1525 363.415 84.0591C357.07 81.717 356.593 74.4992 364.267 70.7231Z" fill="#D86B93"/></g><g class="r3"><path d="M366.582 0C376.077 1.47611 374.104 9.18849 369.234 14.6894C365.204 19.2367 358.048 30.8554 353.138 32.9994C337.949 32.0309 350.99 15.8573 355.493 10.7953C358.973 6.88304 361.3 1.24886 366.582 0Z" fill="#D86B93"/></g></g>
+<g class="eletter"><path d="M304.155 422.104C304.155 424.386 302.367 426.236 300.161 426.236H137.107C135.922 426.236 134.879 425.425 134.55 424.247L97.9402 293.369C97.8706 293.12 97.8353 292.863 97.8353 292.604V185.919C97.8353 183.637 99.6231 181.787 101.829 181.787H295.278C297.676 181.787 299.533 183.958 299.242 186.42L294.408 227.306C294.159 229.41 292.411 230.978 290.363 230.935L198.23 229.01C195.994 228.963 194.156 230.826 194.156 233.141V271.931C194.156 274.213 195.944 276.063 198.15 276.063H268.733C270.939 276.063 272.727 277.912 272.727 280.194V320.52C272.727 322.885 270.811 324.767 268.529 324.646L198.354 320.92C196.072 320.799 194.156 322.682 194.156 325.046V371.97C194.156 374.282 195.989 376.143 198.223 376.101L300.088 374.17C302.322 374.127 304.155 375.989 304.155 378.3V422.104Z" fill="var(--ink)"/></g></svg>
+</div>
+<div class="quote" id="epp-quote"><p class="q" id="epp-q"></p><div class="sign"><b>- Alguien</b></div></div>
+<div class="load"><div class="bar"><div class="fill" id="epp-fill"></div></div><div class="meta"><span id="epp-msg">Calentando motores…</span><b id="epp-pct">0%</b></div></div>
+</main></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.8c1.8.7 3 2.4 3 5.2"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-channel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16M3.5 9h5M9.5 15h5M15.5 8h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11a.5.5 0 0 1 .5.5V20l-6-4-6 4V4.5a.5.5 0 0 1 .5-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M6.5 4h11a.5.5 0 0 1 .5.5V20l-6-4-6 4V4.5a.5.5 0 0 1 .5-.5z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.5"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5.5H4.5V6H10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#news-feed">Ir a las noticias</a>
+
+<main id="auth-view" class="auth-layout container-xl py-4 py-lg-5 hidden">
+  <div class="row g-4 g-lg-5 align-items-center justify-content-center min-vh-75">
+    <section class="col-12 col-lg-6 auth-brand">
+      <img src="/imagenes/iconos/logotipo-claro.svg" data-theme-icon="logotipo" alt="En Pocas Palabras" class="logo-full">
+      <p class="display-title">Información clara. Fuentes fiables.</p>
+      <ul class="list-unstyled auth-points">
+        <li>Noticias de varios medios en un solo lugar.</li>
+        <li>Resumen corto, fuente y fecha siempre visibles.</li>
+        <li>Sigue canales y guarda lo que te interesa.</li>
+      </ul>
+    </section>
+    <section class="col-12 col-md-9 col-lg-5 auth-panel card epp-card p-4 p-md-5">
+      <ul class="nav nav-pills nav-fill mb-4 auth-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active auth-tab" data-tab="login" type="button">Iniciar sesión</button></li>
+        <li class="nav-item"><button class="nav-link auth-tab" data-tab="registro" type="button">Crear cuenta</button></li>
+      </ul>
+      <div id="auth-error" class="alert alert-danger hidden" role="alert"></div>
+      <div id="auth-success" class="alert alert-success hidden" role="status"></div>
+      <form id="form-login" class="auth-form">
+        <h1 class="h3 title-font">Qué bueno tenerte de vuelta</h1>
+        <p class="text-2">Inicia sesión para continuar.</p>
+        <div class="mb-3"><label class="form-label" for="l-correo">Correo electrónico</label><input id="l-correo" class="form-control" type="email" name="correo" autocomplete="email" required placeholder="tu@correo.com"></div>
+        <div class="mb-4"><label class="form-label" for="l-pass">Contraseña</label><input id="l-pass" class="form-control" type="password" name="password" autocomplete="current-password" required placeholder="Tu contraseña"></div>
+        <button class="btn btn-epp w-100" type="submit">Iniciar sesión</button>
+        <p class="form-foot mt-3 mb-0 text-2">¿Todavía no tienes cuenta? <button type="button" class="btn btn-link p-0 align-baseline" data-switch="registro">Regístrate</button></p>
+      </form>
+      <form id="form-registro" class="auth-form hidden">
+        <h1 class="h3 title-font">Tu espacio para estar al día</h1>
+        <p class="text-2">Crea una cuenta gratuita.</p>
+        <div class="mb-3"><label class="form-label" for="r-nombre">Nombre</label><input id="r-nombre" class="form-control" type="text" name="nombre" maxlength="80" autocomplete="name" required placeholder="Cómo te llamas"></div>
+        <div class="mb-3"><label class="form-label" for="r-correo">Correo electrónico</label><input id="r-correo" class="form-control" type="email" name="correo" autocomplete="email" required placeholder="tu@correo.com"></div>
+        <div class="mb-4"><label class="form-label" for="r-pass">Contraseña</label><input id="r-pass" class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo 8 caracteres"></div>
+        <button class="btn btn-epp w-100" type="submit">Crear mi cuenta</button>
+        <p class="form-foot mt-3 mb-0 text-2">¿Ya tienes cuenta? <button type="button" class="btn btn-link p-0 align-baseline" data-switch="login">Inicia sesión</button></p>
+      </form>
+      <small class="d-block mt-4 text-2">Al continuar aceptas usar el sitio de forma responsable y respetar las fuentes originales.</small>
+    </section>
+  </div>
+</main>
+
+<div id="app-shell" class="app-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner container-fluid px-3 px-lg-4">
+      <a class="brand" href="/" aria-label="En Pocas Palabras, ir al inicio"><img class="brand-full" data-theme-icon="logotipo" src="/imagenes/iconos/logotipo-claro.svg" alt="En Pocas Palabras"><img class="brand-iso" data-theme-icon="isotipo" src="/imagenes/iconos/isotipo-claro.svg" alt=""></a>
+      <form class="search" id="search-form" autocomplete="off" role="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="busqueda" type="search" placeholder="Buscar noticias, canales o etiquetas…" aria-label="Buscar noticias, canales o etiquetas">
+        <button type="submit" class="search-go">Buscar</button>
+        <button type="button" id="filter-toggle" class="filter-toggle" aria-expanded="false" aria-controls="filter-panel" aria-label="Abrir sugerencias y filtros"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+        <div id="filter-panel" class="filter-panel hidden">
+          <div class="d-flex justify-content-between align-items-center"><b>Buscar y filtrar</b><button type="button" id="filter-close" class="btn-close" aria-label="Cerrar filtros"></button></div>
+          <p class="text-2 small my-2">Escribe una palabra o explora temas, etiquetas y canales frecuentes.</p>
+          <div id="filter-suggestions" class="filter-suggestions"><span class="text-2 small">Cargando sugerencias…</span></div>
+          <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top"><button type="button" id="clear-filters" class="btn btn-link p-0">Limpiar filtros</button><button type="submit" class="btn btn-epp btn-sm">Aplicar búsqueda</button></div>
+        </div>
+      </form>
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button type="button" data-theme-set="claro"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><span>Día</span></button>
+        <button type="button" data-theme-set="oscuro"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Oscuro</span></button>
+      </div>
+      <div class="top-user"><span class="welcome" id="welcome-user">Hola</span><a class="avatar" href="?vista=perfil" id="user-avatar" title="Mi perfil" data-view-link="perfil">U</a><button class="btn btn-link p-0 logout" id="logout-button" type="button">Salir</button></div>
+    </div>
+  </header>
+
+  <div class="app-body container-fluid px-3 px-lg-4">
+    <div class="row g-4">
+      <aside class="col-lg-2 d-none d-lg-flex flex-column sidebar">
+        <p class="side-label">Menú</p>
+        <nav class="side-nav" aria-label="Principal">
+          <a href="?vista=inicio" class="side-link selected" data-view="inicio"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Para ti</a>
+          <a href="?vista=explorar" class="side-link" data-view="explorar"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Explorar</a>
+          <a href="?vista=seguidos" class="side-link" data-view="seguidos"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Seguidos</a>
+          <a href="?vista=listas" class="side-link" data-view="listas"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Mis listas</a>
+          <a href="?vista=canales" class="side-link" data-view="canales"><svg class="ic" aria-hidden="true"><use href="#i-channel"/></svg>Canales</a>
+        </nav>
+        <p class="side-foot">Información clara. Fuentes fiables.</p>
+      </aside>
+
+      <main class="col-12 col-lg-10 content">
+        <div class="feed-title-bar">
+          <h1 id="page-title" class="title-font">Para ti</h1>
+          <div class="d-flex align-items-center gap-3">
+            <span id="carousel-count" class="carousel-count" aria-live="polite"></span>
+            <div id="orden-wrap">
+              <select id="orden" class="form-select form-select-sm" aria-label="Ordenar noticias">
+                <option value="recomendado">Recomendado</option>
+                <option value="reciente">Más recientes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="active-filters" class="active-filters" aria-live="polite"></div>
+        <div class="progress-line" aria-hidden="true"><span id="progress-bar"></span></div>
+        <section id="news-feed" class="news-feed" tabindex="-1" aria-label="Noticias"><div class="loading">Preparando tus noticias…</div></section>
+        <div id="empty-state" class="empty-state hidden"><h2 class="title-font">No encontramos noticias</h2><p>Prueba con otra búsqueda o cambia los filtros.</p></div>
+        <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav d-lg-none" aria-label="Principal">
+    <a href="?vista=inicio" class="side-link selected" data-view="inicio"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Para ti</span></a>
+    <a href="?vista=explorar" class="side-link" data-view="explorar"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg><span>Explorar</span></a>
+    <a href="?vista=seguidos" class="side-link" data-view="seguidos"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span>Seguidos</span></a>
+    <a href="?vista=listas" class="side-link" data-view="listas"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Listas</span></a>
+    <a href="?vista=canales" class="side-link" data-view="canales"><svg class="ic" aria-hidden="true"><use href="#i-channel"/></svg><span>Canales</span></a>
+  </nav>
+</div>
+<script src="/js/loader.js" defer></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

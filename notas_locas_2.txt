@@ -1,0 +1,518 @@
+EN POCAS PALABRAS V5
+GUÍA PASO A PASO: GITHUB + VERCEL + NEON (PLANES GRATUITOS)
+Revisión de instrucciones: 30 de noviembre de 2026
+
+====================================================================
+0. QUÉ CAMBIÓ Y QUÉ NECESITAS SABER ANTES DE EMPEZAR
+====================================================================
+
+El ZIP anterior estaba hecho con PHP, sesiones de PHP y MySQL para XAMPP.
+Eso no se puede subir sin cambios a Vercel y conectar directamente a Neon:
+Vercel ejecutará aquí funciones Node.js y Neon utiliza PostgreSQL.
+
+Por eso esta versión conserva la aplicación y sus funciones, pero traslada
+el backend a Node.js y la base de datos a PostgreSQL. Ya no depende de una
+carpeta llamada "logistica" ni de XAMPP.
+
+Se conservan estas funciones:
+- Registro, inicio y cierre de sesión.
+- Para ti, Explorar, Seguidos, Canales y Mis listas.
+- Seguir y dejar de seguir medios.
+- Me gusta y listas de publicaciones que te gustan.
+- Guardar una noticia en Guardados o en una lista personal.
+- Abrir el enlace original de cada noticia y compartirlo.
+- Sugerencias de búsqueda a partir de palabras y frases de los titulares,
+  como en Index(1).html.
+- Filtros por texto, etiqueta, categoría, canal y lista.
+- Logotipos de medios e imágenes que llegan desde los RSS.
+- Recomendaciones que consideran canales seguidos, reacciones, actualidad y
+  tus lecturas: la primera visualización de una noticia registra el canal
+  y la categoría como señales para ordenar mejor el feed recomendado.
+- Tarjeta final cuando ya no quedan noticias recientes sin leer.
+
+IMPORTANTE SOBRE CUENTAS ANTIGUAS:
+La nueva base de Neon empieza vacía. Las cuentas que hubieras creado en una
+instalación local anterior de XAMPP/MySQL no se trasladan automáticamente.
+El ZIP adjunto no contiene una copia de una base de datos MySQL con usuarios
+reales. Si ya tenías cuentas o noticias reales en phpMyAdmin, antes de dejar
+la versión anterior debes exportar esos datos y hacer una migración aparte.
+No importes el database.sql antiguo de MySQL en Neon: utiliza únicamente
+ database/schema.sql de esta versión.
+
+COMPARACIÓN DE LOS DOS ARCHIVOS ORIGINALES:
+
+Index(1).html:
+- Era un solo archivo HTML con CSS y JavaScript incrustados.
+- Su apariencia era un lector RSS sencillo, centrado y de una sola columna.
+- El cuerpo tenía un máximo de 860 px; cada noticia mostraba una imagen de
+  165 x 115 px a la izquierda y el texto a la derecha. En móvil, la imagen
+  pasaba arriba y ocupaba todo el ancho.
+- Consultaba seis RSS, hasta cinco noticias por fuente, y dependía de
+  rss2json con un respaldo en AllOrigins.
+- Su buscador construía un diccionario desde los titulares: palabras,
+  términos frecuentes y parejas de palabras. Ofrecía autocompletado y
+  resaltaba las coincidencias. Los filtros por medio y categoría eran
+  sencillos y funcionaban sobre las noticias descargadas en el navegador.
+- Los iconos se obtenían por dominio mediante Google S2 Favicon. Las imágenes
+  se intentaban extraer de enclosure, thumbnail o etiquetas img del RSS.
+- También intentaba traducir los títulos y resúmenes al idioma del navegador.
+
+En_Pocas_Palabras_v4.zip:
+- Era una aplicación PHP con MySQL, sesiones y estructura preparada para
+  ejecutarse localmente con XAMPP.
+- Ya incluía registro e inicio de sesión, canales seguidos, likes, guardados,
+  listas personales, perfil y recomendaciones personalizadas.
+- Su buscador de sugerencias se apoyaba principalmente en etiquetas y nombres
+  de canales; la consulta del feed usaba LIKE sobre título, resumen corto,
+  canal y texto JSON de etiquetas. No tenía el diccionario de frases del HTML
+  de referencia ni una normalización robusta de tildes y palabras múltiples.
+- Su interfaz tenía barra superior, menú lateral, columna central y panel
+  derecho. La tarjeta ya ponía el texto a la izquierda y la imagen a la
+  derecha, con una imagen de 220 px de alto y una columna de hasta el 42%.
+- La carpeta recursos/logistica mezclaba autenticación, conexión, acciones,
+  actualización RSS, API y JavaScript, lo que hacía difícil saber qué hacía
+  cada archivo.
+
+Qué hace V5 con esas diferencias:
+- Mantiene la identidad visual, las tres zonas de navegación y las funciones
+  de cuenta del ZIP; no reemplaza la aplicación por el HTML aislado.
+- Reescribe la búsqueda para sugerir temas, pares de palabras, etiquetas,
+  categorías y canales, buscando también en el resumen largo y sin distinguir
+  tildes. Los filtros activos se pueden retirar por separado.
+- Mantiene texto e imagen lado a lado como una noticia editorial, incorpora
+  tamaños ajustables, un degradado del feed, tarjetas desplegables, iconos y
+  fallback cuando un medio no entrega imagen.
+- Sustituye PHP/MySQL por funciones Node.js y PostgreSQL en Neon, porque esa
+  es la arquitectura elegida para Vercel. Las cuentas antiguas de MySQL no se
+  copian solas: la guía explica el punto de partida limpio.
+- No trasladé la traducción automática del HTML de referencia: depende de un
+  servicio externo no oficial y no era parte de las funciones de búsqueda,
+  imágenes ni enlaces que pediste integrar.
+
+====================================================================
+1. PREPARA LA CARPETA DEL PROYECTO
+====================================================================
+
+1.1. Descomprime En_Pocas_Palabras_V5.zip en una ubicación fácil de encontrar.
+1.2. Entra a la carpeta En_Pocas_Palabras_V5.
+1.3. Comprueba que estén index.html, package.json, vercel.json y las carpetas
+     api, src, css, js, imagenes y database.
+1.4. No cambies todavía las rutas de los archivos.
+
+Necesitas:
+- Una cuenta de GitHub.
+- Una cuenta de Vercel.
+- Una cuenta de Neon.
+- Node.js 20 o superior instalado en tu computador si quieres probar localmente.
+- Git instalado si vas a subir el proyecto usando comandos.
+
+No necesitas contratar un plan de pago para seguir estos pasos. Los servicios
+pueden cambiar sus límites gratuitos, así que revisa los límites visibles en
+cada panel antes de publicar un proyecto con mucho tráfico.
+
+====================================================================
+2. CREA LA BASE DE DATOS EN NEON
+====================================================================
+
+2.1. Entra en https://neon.com/ y crea tu cuenta.
+2.2. Crea un proyecto nuevo. Puedes llamarlo:
+     en-pocas-palabras
+2.3. Selecciona PostgreSQL y una región cercana a la región donde Vercel
+     ejecutará las funciones. Mantener la aplicación y la base de datos en
+     regiones próximas reduce la latencia.
+2.4. Abre el SQL Editor de Neon.
+2.5. En tu computador abre el archivo:
+     database/schema.sql
+2.6. Copia TODO su contenido y pégalo en el SQL Editor.
+2.7. Pulsa Run. Espera a que termine y comprueba que se hayan creado las
+     tablas usuarios, categorias, canales, noticias, suscripciones, listas,
+     lista_noticias, reacciones_noticia y vistas_noticia.
+2.8. El archivo ya añade seis canales iniciales: BBC Mundo, El País,
+     DW Español, Xataka, El Tiempo y BBC Ciencia.
+
+OBTENER DATABASE_URL:
+2.9. En Neon entra al apartado Connect.
+2.10. Selecciona la rama principal y la base de datos que acabas de crear.
+2.11. Copia la cadena de conexión. Cuando Neon ofrezca una conexión pooled
+      (con "-pooler" en el host), utiliza esa opción para este proyecto.
+2.12. Guarda la cadena en un lugar privado. Incluye usuario y contraseña.
+      No la publiques en GitHub ni la escribas en js/app.js.
+
+LÍMITES GRATUITOS CONSULTADOS:
+La información oficial publicada por Neon el 2 de octubre de 2026 indica
+para Free 1 GB de almacenamiento por proyecto y 100 CU-horas de cómputo
+mensuales por proyecto, además de otras cuotas. Revisa el panel de Neon
+porque el uso depende de las consultas, el tráfico y el tiempo activo.
+Página oficial: https://neon.com/blog/neon-free-plan-1-gb-per-project
+
+====================================================================
+3. CREA EL REPOSITORIO EN GITHUB
+====================================================================
+
+FORMA A: SUBIR DESDE LA PÁGINA WEB
+3.1. Entra en https://github.com/ e inicia sesión.
+3.2. Pulsa New repository.
+3.3. Nombre sugerido: en-pocas-palabras
+3.4. Selecciona Private mientras desarrollas. Puedes hacerlo público después.
+3.5. Crea el repositorio vacío.
+3.6. Entra al repositorio y usa Add file > Upload files.
+3.7. Arrastra el CONTENIDO de En_Pocas_Palabras_V5, no la carpeta comprimida.
+3.8. Comprueba que index.html y package.json aparezcan en la raíz del repositorio.
+3.9. Pulsa Commit changes.
+
+FORMA B: SUBIR CON GIT (si ya tienes Git instalado)
+3.1. Abre una terminal dentro de En_Pocas_Palabras_V5.
+3.2. Ejecuta estos comandos. Cambia la URL por la dirección real de tu repo:
+
+     git init
+     git add .
+     git commit -m "Preparar En pocas palabras V5"
+     git branch -M main
+     git remote add origin https://github.com/TU_USUARIO/en-pocas-palabras.git
+     git push -u origin main
+
+3.3. Si Git solicita autenticación, autoriza la conexión con GitHub.
+
+MUY IMPORTANTE:
+- No subas .env.local.
+- No subas contraseñas de Neon.
+- No subas JWT_SECRET ni CRON_SECRET.
+- El archivo .gitignore ya excluye .env, .env.local y node_modules.
+
+====================================================================
+4. CONECTA GITHUB CON VERCEL Y PUBLICA LA PÁGINA
+====================================================================
+
+4.1. Entra en https://vercel.com/.
+4.2. Crea tu cuenta o inicia sesión.
+4.3. Selecciona Add New > Project.
+4.4. Importa el repositorio en-pocas-palabras desde GitHub.
+4.5. Si Vercel solicita acceso a GitHub, autoriza el repositorio que acabas
+     de crear.
+4.6. En Configure Project, utiliza:
+     - Framework Preset: Other.
+     - Root Directory: ./ (la raíz del repositorio).
+     - Build Command: déjalo vacío si el panel permite hacerlo.
+     - Output Directory: déjalo vacío si el panel permite hacerlo.
+4.7. Antes de pulsar Deploy, entra en Environment Variables.
+
+AÑADE ESTAS VARIABLES, UNA POR UNA:
+
+     DATABASE_URL
+     Valor: la cadena pooled que copiaste desde Neon.
+
+     JWT_SECRET
+     Valor: una cadena aleatoria larga, privada y diferente de CRON_SECRET.
+
+     CRON_SECRET
+     Valor: otra cadena aleatoria larga, distinta de JWT_SECRET.
+
+     NEWS_RETENTION_DAYS
+     Valor: 30
+
+Generar secretos en Windows si tienes Node.js:
+
+     node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+
+Ejecuta ese comando dos veces: una salida para JWT_SECRET y otra para
+CRON_SECRET. No uses la misma cadena para ambas variables.
+
+4.8. Añade las variables a Production, Preview y Development si aparecen
+     esas casillas. Para el cron automático, lo esencial es Production.
+4.9. Guarda las variables.
+4.10. Pulsa Deploy.
+4.11. Cuando Vercel termine, abre la URL que te entregue.
+
+NOTA SOBRE FUNCIONES Y TIEMPO DE EJECUCIÓN:
+La función cron es Node.js. En los proyectos nuevos de Vercel con Fluid Compute,
+el límite documentado para Hobby es de hasta 300 segundos por ejecución. Las
+seis fuentes RSS se consultan en paralelo para reducir el tiempo de espera.
+Comprueba en Settings > Functions que Fluid Compute esté habilitado en el
+proyecto; los límites del panel pueden cambiar con el tiempo.
+
+La pantalla de inicio debe mostrar el formulario de registro e inicio de
+sesión. Crea una cuenta de prueba para comprobar que Neon responde.
+
+4.12. Como el repositorio está conectado, cada vez que hagas push a la rama
+      principal GitHub avisará a Vercel y se creará un nuevo despliegue.
+
+====================================================================
+5. PRIMERA CARGA DE NOTICIAS RSS
+====================================================================
+
+Las tablas empiezan vacías en cuanto a noticias reales. Los seis canales
+están registrados, pero se llenan al ejecutar el recolector.
+
+5.1. Comprueba que ya hayas añadido DATABASE_URL y CRON_SECRET en Vercel.
+5.2. Abre una terminal en tu computador.
+5.3. Ejecuta una petición manual reemplazando los valores:
+
+     curl -H "Authorization: Bearer TU_CRON_SECRET" https://TU-PROYECTO.vercel.app/api/cron
+
+En Windows PowerShell también puedes utilizar:
+
+     $headers = @{ Authorization = "Bearer TU_CRON_SECRET" }
+     Invoke-RestMethod -Uri "https://TU-PROYECTO.vercel.app/api/cron" -Headers $headers
+
+5.4. La respuesta debe mostrar un reporte con el número de canales leídos,
+     noticias nuevas y noticias archivadas o eliminadas.
+5.5. Vuelve a la web, inicia sesión y actualiza la página.
+
+Si una fuente falla, las demás se siguen procesando. Los canales que no
+respondan se pueden revisar en Neon, tabla canales, columna rss_url.
+Los enlaces RSS iniciales vienen de Index(1).html; los medios pueden cambiar
+sus direcciones o dejar de publicar un feed, así que revisa esas URL cuando
+una fuente no se actualice.
+
+====================================================================
+6. ACTUALIZACIÓN AUTOMÁTICA TODOS LOS DÍAS
+====================================================================
+
+El archivo vercel.json ya deja programada esta ejecución:
+
+     30 17 * * *
+
+Los cron de Vercel se interpretan en UTC. Colombia está en UTC-5 todo el año:
+17:30 UTC equivale a 12:30 en Colombia.
+
+PERO HAY UNA LIMITACIÓN IMPORTANTE DEL PLAN GRATUITO:
+Vercel Hobby permite una ejecución diaria, pero su precisión es por hora
+(dentro de la hora programada; puede haber una variación de hasta 59 min).
+Por tanto, queda configurado para alrededor de las 12:30 p. m. de Colombia,
+pero NO se puede prometer que comience exactamente a las 12:30:00.
+La precisión por minuto requiere un plan que admita esa frecuencia.
+
+También ten en cuenta:
+- Los cron de Vercel se ejecutan en el despliegue Production.
+- Vercel envía CRON_SECRET como un token Bearer en Authorization.
+- El endpoint /api/cron verifica ese token antes de trabajar.
+- La tarea lee los RSS, evita duplicados y limpia noticias antiguas.
+
+Qué hace la limpieza:
+- NEWS_RETENTION_DAYS=30 significa que una noticia con más de 30 días
+  entra en el proceso de limpieza.
+- Si está guardada en cualquier lista de cualquier usuario, pasa a estado
+  archivada y permanece dentro de esa lista.
+- Si no está en ninguna lista, se elimina.
+- Si el usuario la quita de su lista y ya es antigua, se podrá eliminar
+  durante la siguiente limpieza diaria.
+- Cambia NEWS_RETENTION_DAYS en Vercel para usar otro periodo (el código
+  acepta de 7 a 365 días).
+
+Documentación oficial:
+https://vercel.com/docs/cron-jobs
+https://vercel.com/i/event-driven-architecture
+https://vercel.com/kb/guide/ship-an-express-app-on-vercel
+
+====================================================================
+7. CÓMO FUNCIONA LA BÚSQUEDA NUEVA
+====================================================================
+
+La búsqueda toma la idea de Index(1).html y la combina con la base de datos
+que ya tenía En pocas palabras.
+
+- Forma un índice de términos y pares de palabras de los titulares recientes.
+- Sugiere palabras, expresiones, etiquetas, categorías y canales.
+- Ordena sugerencias por coincidencia y frecuencia en las noticias.
+- Busca en titulares, resumen corto, resumen largo, medio, categoría y tags.
+- Permite escribir varias palabras: se buscan todas las palabras escritas.
+- Compara sin distinguir mayúsculas ni tildes: por ejemplo, "tecnologia"
+  puede coincidir con "tecnología".
+- Al pulsar una etiqueta o un medio, se conserva el filtro correspondiente.
+- La pestaña Recomendado pondera actualidad, canales seguidos, reacciones,
+  categorías consultadas y frecuencia de lectura por medio. Una lectura se
+  registra una sola vez por usuario/noticia para no inflar las preferencias.
+- Los filtros activos aparecen debajo del título del feed y se pueden quitar.
+
+Las noticias se muestran en tarjetas editoriales: texto a un lado e imagen
+al otro. En pantallas pequeñas la imagen pasa arriba para que el artículo
+no quede comprimido.
+
+====================================================================
+8. CÓMO AJUSTAR EL ANCHO, ALTO, IMÁGENES Y DEGRADADO EN EL CSS
+====================================================================
+
+Abre css/estilos.css y busca el bloque del comienzo:
+
+     AJUSTES RÁPIDOS DE DISEÑO
+
+Los valores principales son:
+
+     --feed-width: 960px;
+     --news-card-width: 100%;
+     --expanded-card-width: 100%;
+     --news-card-padding: 22px;
+     --expanded-card-min-height: 390px;
+     --expanded-summary-max-height: 440px;
+     --news-image-width: 250px;
+     --news-image-height: 184px;
+     --news-image-mobile-height: 205px;
+     --feed-padding: 16px;
+     --feed-background-gradient: linear-gradient(...);
+
+QUÉ MOVER:
+
+A) Ancho general de la columna de noticias:
+   --feed-width: 960px;
+   Sube a 1050px si quieres más espacio en pantallas grandes.
+
+B) Ancho de una tarjeta normal:
+   --news-card-width: 100%;
+   100% ocupa todo el ancho disponible. Puedes probar 96% o 900px.
+
+C) Ancho de la tarjeta al desplegar el resumen:
+   --expanded-card-width: 100%;
+   Puedes poner 100%, 900px o un valor menor. Si usas px, vigila el ancho
+   disponible para evitar desbordamiento horizontal.
+
+D) Altura mínima de la tarjeta extendida:
+   --expanded-card-min-height: 390px;
+   Sube a 460px o 520px si quieres que se note más la expansión. No es una
+   altura fija: la tarjeta crecerá según el texto y el contenido.
+
+E) Altura máxima del área del resumen abierto:
+   --expanded-summary-max-height: 440px;
+   Si quieres que el resumen se vea más largo antes de aparecer el scroll,
+   aumenta este número, por ejemplo a 650px. Si es demasiado alto, la tarjeta
+   se puede volver excesivamente larga.
+
+F) Tamaño de imagen en computador:
+   --news-image-width: 250px;
+   --news-image-height: 184px;
+   El primer valor controla el ancho de la columna de imagen; el segundo,
+   su altura. Usa object-fit: cover para mantener el recorte proporcionado.
+
+G) Tamaño de imagen en móvil:
+   --news-image-mobile-height: 205px;
+
+H) Degradado detrás de las tarjetas:
+   --feed-background-gradient: linear-gradient(180deg,#edf1f7 0%,#f7f8fb 46%,#e9eef5 100%);
+   Cambia los códigos hexadecimales para variar los colores. El 180deg indica
+   la dirección. Puedes probar 135deg para un degradado diagonal.
+
+Los valores móviles tienen un bloque @media al final del archivo, por lo que
+la vista móvil puede tener medidas distintas a las de escritorio.
+
+====================================================================
+9. ESTRUCTURA DE CARPETAS: QUÉ HACE CADA UNA
+====================================================================
+
+En_Pocas_Palabras_V5/
+│
+├── index.html
+│   Pantalla de inicio, registro, navegación y contenedores del feed.
+│
+├── api/
+│   Endpoints de Vercel. Son las puertas de entrada de las peticiones.
+│   ├── index.js     API de sesión, noticias, búsqueda, canales y listas.
+│   └── cron.js      Ejecuta la actualización RSS y la limpieza diaria.
+│
+├── src/
+│   Lógica del servidor reutilizable, separada por responsabilidad.
+│   ├── auth.js      Contraseñas, cookies y sesiones.
+│   ├── db.js        Conexión y transacciones con Neon PostgreSQL.
+│   ├── feed.js      Recolección RSS, inserción y archivado.
+│   ├── http.js      Respuestas HTTP y lectura de JSON.
+│   └── rss.js       Lectura XML/Atom, textos, etiquetas e imágenes.
+│
+├── css/
+│   └── estilos.css  Estilos visuales y controles de dimensiones.
+│
+├── js/
+│   └── app.js       Interacción del navegador, búsqueda y renderizado.
+│
+├── imagenes/iconos/
+│   ├── isotipo.svg
+│   └── logotipo.svg
+│
+├── database/
+│   └── schema.sql  Tablas, índices, categorías y fuentes RSS iniciales.
+│
+├── package.json     Dependencias Node.js.
+├── vercel.json      Programación del cron diario.
+├── .env.example     Nombres de variables necesarias (sin secretos reales).
+├── .gitignore       Evita subir credenciales y carpetas temporales.
+├── README.md        Resumen de instalación y publicación.
+└── notas_locas_2.txt Esta guía.
+
+Ya no existe "logistica" como una carpeta que parece contener cualquier
+cosa. api/ contiene los endpoints; src/ contiene lógica interna; database/
+contiene únicamente SQL; js/ y css/ contienen la interfaz.
+
+====================================================================
+10. VERIFICACIONES Y PROBLEMAS COMUNES
+====================================================================
+
+SI LA PÁGINA ABRE PERO NO INICIA SESIÓN:
+- Comprueba DATABASE_URL en Vercel.
+- Comprueba que ejecutaste database/schema.sql en Neon.
+- Comprueba JWT_SECRET: debe tener al menos 32 caracteres.
+- Revisa Logs en el panel Vercel para ver el error de la función.
+
+SI APARECE "INICIA SESIÓN" TODO EL TIEMPO:
+- Revisa que el navegador permita cookies.
+- Confirma que la web usa HTTPS en Vercel.
+- Revisa que JWT_SECRET sea el mismo en el despliegue que está sirviendo.
+
+SI NO APARECEN NOTICIAS:
+- Ejecuta manualmente la ruta /api/cron con el Bearer CRON_SECRET.
+- Revisa los registros de ejecución de Vercel.
+- Revisa las URL de RSS en la tabla canales de Neon.
+- Algunos medios bloquean solicitudes automáticas o cambian sus feeds.
+
+SI LAS IMÁGENES NO APARECEN:
+- No todos los RSS publican una imagen.
+- El recolector intenta leer enclosure, media:content, media:thumbnail y
+  las etiquetas img que existan en la descripción o contenido RSS.
+- Si no llega una imagen, la tarjeta muestra una portada de sustitución.
+- Los logotipos se consultan mediante Google S2 Favicon; si un proveedor
+  deja de entregar el icono, aparece una marca con la inicial del medio.
+
+SI EL CRON RESPONDE 401:
+- Comprueba que CRON_SECRET esté en Production en Vercel.
+- Al ejecutar la prueba manual, el encabezado debe ser exactamente:
+  Authorization: Bearer TU_CRON_SECRET
+- No pongas las comillas dentro del valor del secreto.
+
+SI UNA NOTICIA GUARDADA DESAPARECE DEL FEED:
+- Las noticias antiguas dejan de aparecer en Para ti y Explorar cuando
+  pasan al archivo, pero deben seguir en la lista donde se guardaron.
+- En Mis listas, abre Guardados o la lista personal correspondiente.
+- El archivo no vuelve a insertar copias duplicadas en el feed principal.
+
+====================================================================
+11. LÍMITES Y CUIDADOS
+====================================================================
+
+- Vercel Hobby ejecuta el cron una vez al día, con precisión por hora, no
+  exactamente al minuto. Si necesitas una hora exacta, el plan gratuito no
+  puede garantizarla. El plan Hobby está destinado a proyectos personales
+  y no comerciales; revisa sus condiciones si el uso del sitio cambia.
+- El cron de Vercel se ejecuta en Production, no en cada Preview.
+- Neon Free tiene cuotas de almacenamiento y cómputo; evita guardar imágenes
+  duplicadas en la base. En esta versión las imágenes se referencian por URL.
+- Las fuentes RSS pueden fallar, bloquear solicitudes o cambiar su formato.
+- La aplicación no descarga ni vuelve a publicar el artículo completo; usa
+  campos RSS, muestra la atribución y enlaza a la fuente original.
+- La URL pública de una imagen no significa que exista permiso ilimitado
+  para reutilizarla. Respeta los términos de los medios y los derechos de
+  imagen de cada publicación.
+- No se ha agregado una API de IA de pago. El resumen usa el texto que entrega
+  el RSS, para mantener los costos en cero.
+- La seguridad básica de las contraseñas, cookie y endpoints está en el
+  servidor. Nunca muevas los secretos a index.html o js/app.js.
+
+DOCUMENTACIÓN OFICIAL ÚTIL:
+Vercel Node.js Functions:
+https://vercel.com/docs/functions/runtimes/node-js
+
+Vercel Cron:
+https://vercel.com/docs/cron-jobs
+
+Plan Hobby de Vercel:
+https://vercel.com/docs/plans/hobby
+
+Neon Free Plan:
+https://neon.com/blog/neon-free-plan-1-gb-per-project
+
+FIN DE LA GUÍA
