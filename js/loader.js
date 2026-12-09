@@ -3,7 +3,7 @@
 const CONFIG={
  autoProgress:false,  // true = carga simulada · false = tú llamas EPPLoader.setProgress(n)
  hideOnDone:true,   // true = se desvanece y se borra al terminar (para usarlo en otros prototipos)
- hideDelay:350,      // breve pausa para confirmar el estado listo.
+ hideDelay:4500,      // breve pausa para confirmar el estado listo.
  celebrate:true,     // explosión final automática al terminar de cargar
  slowRate:.45,       // velocidad base MIENTRAS carga (1 = normal)
  readyRate:1.6,      // velocidad base cuando YA cargó
